@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人脸表情识别系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🎭 人脸表情识别系统</h1>
+            <p class="subtitle">基于CNN深度学习的情绪分析</p>
+        </header>
+
+        <!-- 主要内容 -->
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <section class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📸</div>
+                    <h2>上传表情图片</h2>
+                    <p>支持 JPG, PNG, GIF 格式，最大 16MB</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        选择图片
+                    </button>
+                </div>
+
+                <!-- 图片预览 -->
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <img id="previewImage" src="" alt="预览图片">
+                    <button class="btn btn-secondary" onclick="resetUpload()">重新选择</button>
+                    <button class="btn btn-primary" onclick="analyzeEmotion()">开始分析</button>
+                </div>
+            </section>
+
+            <!-- 加载动画 -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>正在分析表情...</p>
+            </div>
+
+            <!-- 结果区域 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h2>分析结果</h2>
+                
+                <!-- 主要情绪 -->
+                <div class="emotion-result">
+                    <div class="emotion-icon" id="emotionIcon">😊</div>
+                    <h3 id="emotionName">开心</h3>
+                    <p class="confidence">置信度: <span id="confidence">95%</span></p>
+                </div>
+
+                <!-- 情绪报告 -->
+                <div class="report-card">
+                    <h3>📊 情绪分析报告</h3>
+                    <div class="report-item">
+                        <strong>分析时间:</strong>
+                        <span id="reportTime">-</span>
+                    </div>
+                    <div class="report-item">
+                        <strong>主要情绪:</strong>
+                        <span id="reportEmotion">-</span>
+                    </div>
+                    <div class="report-item">
+                        <strong>情绪描述:</strong>
+                        <p id="reportDescription">-</p>
+                    </div>
+                    <div class="report-item">
+                        <strong>人脸检测:</strong>
+                        <span id="faceDetected">-</span>
+                    </div>
+                </div>
+
+                <!-- 概率分布 -->
+                <div class="probability-section">
+                    <h3>📈 表情概率分布</h3>
+                    <div id="probabilityBars"></div>
+                </div>
+
+                <!-- 建议 -->
+                <div class="suggestions-card">
+                    <h3>💡 情绪调节建议</h3>
+                    <ul id="suggestionsList"></ul>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="resetUpload()">再次分析</button>
+                    <button class="btn btn-primary" onclick="downloadReport()">下载报告</button>
+                </div>
+            </section>
+
+            <!-- 错误提示 -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span id="errorText"></span>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>基于 FER-2013 数据集 | CNN 深度学习模型</p>
+            <p>支持识别: 愤怒、厌恶、恐惧、开心、悲伤、惊讶、中性</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
